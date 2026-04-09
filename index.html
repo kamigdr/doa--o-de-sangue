@@ -1,42 +1,65 @@
-<html lang="en">
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doação de Sangue</title>
-
-<link rel="stylesheet" href="style.css">
-
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Doe Sangue, Doe Vida</h1>
-        <p>Um simples gesto seu pode salvar até 4 vidas.</p>
-        <img src="assets/homem tirando sangue mao segurando a bolinha.png" alt="" class="homem-maozinha">
-        
-    </header>
+    <div class="container">
 
-    <main class="container">
-        <section class="info-section">
-            <h2>Por que doar?</h2>
+      <div class="capa">
+    <div class="overlay">
+        <h1>Doe Sangue, Salve Vidas</h1>
+        <p>
+            A doação de sangue é um ato de solidariedade e cidadania,
+            que tem importância vital para a saúde pública.
+        </p>
 
-                       <p>A doação é rápida, segura e não dói. Confira os requisitos básicos:</p>
-            <ul>
-                <li>Ter entre 16 e 69 anos;</li>
-                <li>Pesar pelo menos 50kg;</li>
-                <li>Estar descansado e alimentado.</li>
-            </ul>
-        </section>
+        <a href="assets/autorizacao.pdf" target="_blank" class="botao">
+            Autorização para menor
+        </a>
+    </div>
+</div>
+       
+        <form id="formulario">
 
-        <section class="form-section">
-            <h2>Cadastro de Doador</h2>
-            <form id="formDoacao">
-                <div class="campo">
-                    <label>Nome Completo:</label>
-                    <input type="text" id="nome" placeholder="Ex: Ícaro ">
-                </div>
+            <h2>Cadastro</h2>
+
+            <input type="text" id="nome" placeholder="Nome completo" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="number" id="idade" placeholder="Idade" required>
+            <input type="number" id="peso" placeholder="Peso (kg)" required>
+
+            <select id="tipo" required>
+                <option value="">Tipo sanguíneo</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+
+            <input type="text" id="telefone" placeholder="Telefone" required>
+            <input type="text" id="cidade" placeholder="Cidade" required>
+            <input type="text" id="estado" placeholder="Estado" required>
+
+            <button type="submit">Cadastrar</button>
+
+            <p id="erro"></p>
+
+        </form>
 
 
+        <h2>Doadores</h2>
+        <ul id="lista"></ul>
 
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
